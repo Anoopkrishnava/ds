@@ -1,3 +1,4 @@
+
 # To implement K-Nearest Neighbors (KNN) classification to predict whether a loan applicant 
 # will be Approved or Rejected based on income, credit score, and existing loan.
 
@@ -15,6 +16,7 @@ from sklearn.metrics import (
     confusion_matrix,
     classification_report
 )
+import matplotlib.pyplot as plt
 
 # 1. Load JSON dataset
 with open("knn_loan_approval.json", "r") as file:
@@ -64,6 +66,39 @@ print("\nConfusion Matrix:\n", cm)
 print("\nClassification Report:\n")
 print(classification_report(y_test, y_pred,
                             zero_division=0))
+
+# Visualization: Confusion Matrix
+from sklearn.metrics import ConfusionMatrixDisplay
+
+ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Rejected", "Approved"]
+).plot(cmap="Blues")
+
+plt.title("KNN Loan Approval - Confusion Matrix")
+plt.show()
+
+# Visualization: Scatter Plot
+plt.scatter(
+    df[df["decision"] == "Approved"]["income"],
+    df[df["decision"] == "Approved"]["credit_score"],
+    color="blue",
+    label="Approved"
+)
+
+plt.scatter(
+    df[df["decision"] == "Rejected"]["income"],
+    df[df["decision"] == "Rejected"]["credit_score"],
+    color="red",
+    label="Rejected"
+)
+
+plt.xlabel("Income")
+plt.ylabel("Credit Score")
+plt.title("Loan Approval - Scatter Plot")
+plt.legend()
+plt.grid(True)
+plt.show()
 
 # 10. Predict loan approval for new applicant
 print("\n--- NEW APPLICANT PREDICTION ---")
