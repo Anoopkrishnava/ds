@@ -1,3 +1,4 @@
+
 # Write a Python program to predict whether a student passes or fails 
 # using the K-Nearest Neighbors (KNN) classifier based on exam marks, 
 # attendance, and internal marks. Calculate accuracy, precision, recall, 
@@ -18,6 +19,9 @@ from sklearn.metrics import (
     confusion_matrix,
     classification_report
 )
+
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
 
 # 1. Load JSON dataset
 with open("knn_student_pass_fail.json", "r") as file:
@@ -70,6 +74,38 @@ print("\nConfusion Matrix:\n", cm)
 print("\nClassification Report:\n")
 print(classification_report(y_test, y_pred, zero_division=0))
 
+# Visualization 1: Confusion Matrix Heatmap
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Fail", "Pass"]
+)
+
+disp.plot(cmap="Blues")
+plt.title("KNN Student Pass/Fail - Confusion Matrix")
+plt.show()
+
+# Visualization 2: Scatter Plot
+plt.scatter(
+    df[df["result"] == "Pass"]["attendance"],
+    df[df["result"] == "Pass"]["exam"],
+    color="blue",
+    label="Pass"
+)
+
+plt.scatter(
+    df[df["result"] == "Fail"]["attendance"],
+    df[df["result"] == "Fail"]["exam"],
+    color="red",
+    label="Fail"
+)
+
+plt.xlabel("Attendance (%)")
+plt.ylabel("Exam Marks")
+plt.title("Student Pass/Fail - Scatter Plot")
+plt.legend()
+plt.grid(True)
+plt.show()
+
 # 10. Predict result for a new student
 print("\n--- NEW STUDENT PREDICTION ---")
 
@@ -87,4 +123,3 @@ new_student = scaler.transform(new_student)
 prediction = model.predict(new_student)
 
 print("KNN Predicted Result:", prediction[0])
-
